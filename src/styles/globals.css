@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* wide monitor (1920px) and ultra-wide (2560px) */
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-lunch: var(--lunch);
+  --color-break: var(--break);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+}
+
+/* ---- themes: system resolves to light/dark in the head script ---- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f9;
+  --bg-image: none;
+  --surface: #ffffff;
+  --surface-2: #eef0f6;
+  --line: #e1e4ee;
+  --fg: #12141c;
+  --muted: #5d6479;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --lunch: #b45309;
+  --break: #0e7490;
+  --ok: #047857;
+  --danger: #dc2626;
+  --blur: none;
+  --shadow: 0 1px 2px rgb(20 24 40 / 6%), 0 8px 24px rgb(20 24 40 / 5%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d13;
+  --bg-image: none;
+  --surface: #141824;
+  --surface-2: #1b2030;
+  --line: #262c3f;
+  --fg: #eef0f8;
+  --muted: #9aa3bb;
+  --accent: #818cf8;
+  --accent-fg: #0b0d13;
+  --lunch: #fbbf24;
+  --break: #22d3ee;
+  --ok: #34d399;
+  --danger: #f87171;
+  --blur: none;
+  --shadow: 0 8px 28px rgb(0 0 0 / 35%);
+}
+
+/* "Design" mode: expressive, glassy, colourful */
+:root[data-theme="design"] {
+  color-scheme: dark;
+  --bg: #0f0720;
+  --bg-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(168 85 247 / 38%), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 10%, rgb(244 114 182 / 30%), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 110%, rgb(34 211 238 / 22%), transparent 60%);
+  --surface: rgb(255 255 255 / 7%);
+  --surface-2: rgb(255 255 255 / 11%);
+  --line: rgb(255 255 255 / 16%);
+  --fg: #fdf4ff;
+  --muted: #c9b8de;
+  --accent: #f472b6;
+  --accent-fg: #1a0b2e;
+  --lunch: #fcd34d;
+  --break: #5eead4;
+  --ok: #86efac;
+  --danger: #fda4af;
+  --blur: blur(18px) saturate(140%);
+  --shadow: 0 10px 40px rgb(120 40 200 / 25%);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 0.5rem 0.75rem;
+  color: var(--fg);
+  outline: none;
+}
+.field:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scale the whole UI (everything is rem-based) up for large displays. */
+@media (min-width: 120rem) {
+  html {
+    font-size: 18px;
+  }
+}
+@media (min-width: 160rem) {
+  html {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); }
+  100% { box-shadow: 0 0 0 0.6rem transparent; }
+}
+.live-dot {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
